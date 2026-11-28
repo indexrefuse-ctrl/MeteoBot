@@ -1,0 +1,22 @@
+name: Meteo via email
+
+on:
+  schedule:
+    # Orari in UTC: 06, 11, 16, 21 (in inverno = 07, 12, 17, 22 in Italia)
+    - cron: "0 6,11,16,21 * * *"
+  workflow_dispatch: # permette di lanciarlo a mano per provarlo
+
+jobs:
+  invia:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Invia il meteo
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: python meteo.py
